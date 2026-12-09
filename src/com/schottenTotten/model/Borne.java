@@ -55,8 +55,5 @@ public class Borne{
             System.out.println(carte.getValeur() + " " + carte.getCouleur());
         }
     }
-
-
-
     
 }

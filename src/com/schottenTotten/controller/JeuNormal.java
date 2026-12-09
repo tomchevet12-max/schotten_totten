@@ -2,6 +2,8 @@ package com.schottenTotten.controller;
 
 
 import com.schottenTotten.model.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class JeuNormal {
@@ -139,6 +141,30 @@ public class JeuNormal {
         }
     
         return 0;
+    }
+
+    public List<Carte> CarteJouees(List<Borne> bornes){
+
+        List<Carte> Liste_deja_joue = new ArrayList<>();
+        for (Borne borne : bornes){
+            Liste_deja_joue.addAll(borne.getCartesJ1());
+            Liste_deja_joue.addAll(borne.getCartesJ2());
+        }
+        return Liste_deja_joue;
+
+    }
+
+    public boolean RevediquerBorne(List<Borne> bornes, int numjoueur,Borne borne){
+        if(numjoueur == 1 && borne.getCartesJ1().size() != 3 ){
+            return false;
+        }
+        if(numjoueur == 2 && borne.getCartesJ1().size() != 3 ){
+            return false;
+        }
+
+
+
+        return true;
     }
 
 

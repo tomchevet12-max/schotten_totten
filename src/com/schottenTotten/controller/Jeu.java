@@ -49,9 +49,6 @@ public class Jeu {
             Tour(joueurJ2, mainJ2, List_Bornes, pioche, scanner);
 
         }
-
-        
-
      }
 
     public static void Tour(Joueur joueur, List<Carte> main, List<Borne> List_Bornes, List<Carte> pioche, Scanner scanner) {
