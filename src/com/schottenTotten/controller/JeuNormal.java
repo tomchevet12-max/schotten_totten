@@ -143,7 +143,7 @@ public class JeuNormal {
         return 0;
     }
 
-    public List<Carte> CarteJouees(List<Borne> bornes){
+    public static List<Carte> CarteJouees(List<Borne> bornes){
 
         List<Carte> Liste_deja_joue = new ArrayList<>();
         for (Borne borne : bornes){
@@ -154,18 +154,148 @@ public class JeuNormal {
 
     }
 
-    public boolean RevediquerBorne(List<Borne> bornes, int numjoueur,Borne borne){
-        if(numjoueur == 1 && borne.getCartesJ1().size() != 3 ){
-            return false;
+    // Toutes les cartes qui ne sont pas encore posées sur une borne
+    public static List<Carte> CartesRestantes(List<Borne> bornes){
+
+        List<Carte> restantes = Carte.Pioche();
+        List<Carte> jouees = CarteJouees(bornes);
+
+        for (Carte jouee : jouees){
+            for (int i = 0; i < restantes.size(); i++){
+                Carte carte = restantes.get(i);
+                if (carte.getValeur() == jouee.getValeur() && carte.getCouleur().equals(jouee.getCouleur())){
+                    restantes.remove(i);
+                    break;
+                }
+            }
         }
-        if(numjoueur == 2 && borne.getCartesJ1().size() != 3 ){
+        return restantes;
+    }
+
+    // Renvoie true si l'adversaire bat le joueur avec cette combinaison
+    public static boolean AdversaireGagne(List<Carte> cartesJoueur, List<Carte> cartesAdverse, int numjoueur){
+
+        int resultat;
+        if (numjoueur == 1){
+            resultat = ComparerCombinaisons(cartesJoueur, cartesAdverse);
+        }
+        else{
+            resultat = ComparerCombinaisons(cartesAdverse, cartesJoueur);
+        }
+
+        int adversaire = 3 - numjoueur;
+        if (resultat == adversaire){
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean RevediquerBorne(List<Borne> bornes, int numjoueur, Borne borne){
+
+        List<Carte> cartesJoueur;
+        List<Carte> cartesAdverse;
+
+        if (numjoueur == 1){
+            cartesJoueur = borne.getCartesJ1();
+            cartesAdverse = borne.getCartesJ2();
+        }
+        else{
+            cartesJoueur = borne.getCartesJ2();
+            cartesAdverse = borne.getCartesJ1();
+        }
+
+        if (cartesJoueur.size() != 3){
             return false;
         }
 
+        // L'adversaire a 3 cartes : on compare, et en cas d'égalité le premier qui a fini gagne
+        if (cartesAdverse.size() == 3){
+            if (AdversaireGagne(cartesJoueur, cartesAdverse, numjoueur)){
+                return false;
+            }
+            int resultat = ComparerCombinaisons(borne.getCartesJ1(), borne.getCartesJ2());
+            if (resultat == numjoueur){
+                return true;
+            }
+            if (resultat == 0 && borne.getPremierComplet() == numjoueur){
+                return true;
+            }
+            return false;
+        }
 
+        // L'adversaire n'a pas fini : on teste toutes les cartes qu'il pourrait encore poser
+        List<Carte> restantes = CartesRestantes(bornes);
+        int manque = 3-cartesAdverse.size();
+
+        for (int i = 0; i < restantes.size(); i++){
+
+            if (manque == 1){
+                List<Carte> test = new ArrayList<>(cartesAdverse);
+                test.add(restantes.get(i));
+                if (AdversaireGagne(cartesJoueur, test, numjoueur)){
+                    return false;
+                }
+            }
+            else{
+                for (int j = i + 1; j < restantes.size(); j++){
+                    if (manque == 2){
+                        List<Carte> test = new ArrayList<>(cartesAdverse);
+                        test.add(restantes.get(i));
+                        test.add(restantes.get(j));
+                        if (AdversaireGagne(cartesJoueur, test, numjoueur)){
+                            return false;
+                        }
+                    }
+                    else{
+                        for (int k = j + 1; k < restantes.size(); k++){
+                            List<Carte> test = new ArrayList<>(cartesAdverse);
+                            test.add(restantes.get(i));
+                            test.add(restantes.get(j));
+                            test.add(restantes.get(k));
+                            if (AdversaireGagne(cartesJoueur, test, numjoueur)){
+                                return false;
+                            }
+                        }
+                    }
+                }
+            }
+        }
 
         return true;
     }
 
+    public static int Gagnant(List<Borne> bornes){
 
+        int bornesJ1 = 0;
+        int bornesJ2 = 0;
+        int suiteJ1 = 0;
+        int suiteJ2 = 0;
+
+        for (Borne borne : bornes){
+
+            if (borne.getProprietaire() == 1){
+                bornesJ1++;
+                suiteJ1++;
+                suiteJ2 = 0;
+            }
+            else if (borne.getProprietaire() == 2){
+                bornesJ2++;
+                suiteJ2++;
+                suiteJ1 = 0;
+            }
+            else{
+                suiteJ1 = 0;
+                suiteJ2 = 0;
+            }
+
+            if (bornesJ1 == 5 || suiteJ1 == 3){
+                return 1;
+            }
+            if (bornesJ2 == 5 || suiteJ2 == 3){
+                return 2;
+            }
+        }
+
+        return 0;
+    }
 }

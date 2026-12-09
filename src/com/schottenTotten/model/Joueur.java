@@ -17,6 +17,10 @@ public class Joueur{
         this.pseudo = pseudo;
     }
 
+    public int getNumeroJoueur() {
+        return numeroJoueur;
+    }
+
     public static List<Carte> MainJoueur(List<Carte> pioche) {
         if (pioche.size() < 6) {
         throw new IllegalArgumentException("Pas assez de cartes dans la pioche");
