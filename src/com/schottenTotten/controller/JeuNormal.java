@@ -5,8 +5,21 @@ import com.schottenTotten.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
-public class JeuNormal {
+public class JeuNormal extends Jeu {
+
+    public JeuNormal(Joueur joueurJ1, Joueur joueurJ2, Scanner scanner) {
+        super(joueurJ1, joueurJ2, scanner);
+    }
+
+    public boolean PeutRevendiquer(Borne borne, int numjoueur) {
+        return RevediquerBorne(List_Bornes, numjoueur, borne);
+    }
+
+    public int QuiGagne() {
+        return Gagnant(List_Bornes);
+    }
 
     public static boolean SuiteCouleur(List<Carte> cartes) {
 

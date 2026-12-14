@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.ArrayList;
 
-public class Joueur{
+public abstract class Joueur{
 
     private int numeroJoueur;
     private String pseudo;
@@ -53,13 +53,26 @@ public class Joueur{
         }
     }
 
-    public static String Pseudo(int val)
-    {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Entrez votre pseudo J" +val+ " : " );
+    public String getPseudo() {
+        return pseudo;
+    }
 
-        return scanner.nextLine();
+    // Renvoient le numéro choisi, à partir de 1
+    public abstract int ChoisirCarte(List<Carte> main, Scanner scanner);
+    public abstract int ChoisirBorne(List<Borne> bornes, Scanner scanner);
 
+    // Une borne est jouable si elle n'est pas revendiquée et que mon côté n'est pas plein
+    public boolean BorneJouable(Borne borne) {
+        if (borne.getProprietaire() != 0) {
+            return false;
+        }
+        if (numeroJoueur == 1 && borne.getCartesJ1().size() >= 3) {
+            return false;
+        }
+        if (numeroJoueur == 2 && borne.getCartesJ2().size() >= 3) {
+            return false;
+        }
+        return true;
     }
 
 

@@ -38,3 +38,6 @@ javac -encoding UTF-8 -d bin $(find src -name "*.java") && java -cp bin com.scho
 ```
 
 Résultat attendu : 7 lignes `OK`.
+
+
+javac -encoding UTF-8 -d bin $(find src -name "*.java") && java -cp bin com.schottenTotten.controller.Jeu
